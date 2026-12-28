@@ -1,8 +1,109 @@
+# Pulse-Care — Unified Workspace .gitignore
+
+# -----------------------------
+# Build artifacts & binaries
+# -----------------------------
+build/
+build-host/
+firmware/build/
+firmware/tests/build/
+*.bin
+*.elf
+*.map
+*.o
+*.obj
+*.a
+*.lib
+*.exe
+*.out
+*.so
+*.dll
+*.dylib
+
+# ESP-IDF generated config & local overrides
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+components_lock.json
+
+# CMake / Ninja / Make generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+Makefile
+*.ninja
+.ninja_*
+
+# -----------------------------
+# Datasets & ML artifacts (never commit raw datasets or large models by default)
+# -----------------------------
+ml/datasets/*
+!ml/datasets/.gitkeep
+ml/models/*
+!ml/models/.gitkeep
+*.csv
+*.parquet
+*.feather
+*.hdf5
+*.h5
+!ml/models/pulsecare_cnn.h5
+!**/pulsecare_cnn.h5
+*.keras
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.pb
+*.pkl
+*.pickle
+*.npy
+*.npz
+*.dat
+*.hea
+*.atr
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# -----------------------------
+# Python & virtual environments
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# -----------------------------
+# Node / Web / Expo
+# -----------------------------
 node_modules/
 .expo/
 dist/
-build/
-*.log
 .env
 .env.*
 !.env.example
+
+# -----------------------------
+# Temporary files, logs & OS/IDE metadata
+# -----------------------------
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.code-workspace

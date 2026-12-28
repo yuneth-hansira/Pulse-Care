@@ -1,0 +1,27 @@
+# Classic ESP32 default configuration for Pulse Care initial firmware scaffold
+
+# Target chip
+CONFIG_IDF_TARGET="esp32"
+
+# FreeRTOS tick rate (1000 Hz allows 1 ms sampling delays)
+CONFIG_FREERTOS_HZ=1000
+
+# Logging
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# Default to hardware-free mock providers in initial scaffold
+CONFIG_PC_USE_MOCK_SENSORS=y
+CONFIG_PC_SAMPLE_PERIOD_MS=4
+CONFIG_PC_LOG_EVERY_N_FRAMES=250
+
+# AD8232 default pins (matching team hardware)
+CONFIG_PC_AD8232_ADC_GPIO=34
+CONFIG_PC_AD8232_LO_PLUS_GPIO=32
+CONFIG_PC_AD8232_LO_MINUS_GPIO=33
+
+# MPU6050 default I2C pins & address (matching team hardware)
+CONFIG_PC_MPU6050_I2C_PORT=0
+CONFIG_PC_MPU6050_SDA_GPIO=21
+CONFIG_PC_MPU6050_SCL_GPIO=22
+CONFIG_PC_MPU6050_I2C_ADDR=0x68
+CONFIG_PC_MPU6050_I2C_CLK_HZ=100000
