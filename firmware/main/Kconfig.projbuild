@@ -1,0 +1,69 @@
+menu "Pulse Care Configuration"
+
+    config PC_USE_MOCK_SENSORS
+        bool "Use mock ECG and accelerometer providers (no physical hardware)"
+        default y
+        help
+            When enabled, firmware uses deterministic mock providers implementing
+            the AD8232 and MPU6050 driver interfaces. Disable only after physical
+            hardware backends are implemented.
+
+    config PC_SAMPLE_PERIOD_MS
+        int "Frame sampling period (ms)"
+        range 1 1000
+        default 4
+        help
+            Sampling interval in milliseconds (4 ms corresponds to 250 Hz).
+
+    config PC_LOG_EVERY_N_FRAMES
+        int "Log summary every N frames"
+        range 1 10000
+        default 250
+        help
+            Controls serial log verbosity during acquisition.
+
+    menu "AD8232 ECG Defaults"
+        config PC_AD8232_ADC_GPIO
+            int "AD8232 OUTPUT GPIO (ADC1)"
+            range 32 39
+            default 34
+
+        config PC_AD8232_LO_PLUS_GPIO
+            int "AD8232 LO+ GPIO"
+            range 0 39
+            default 32
+
+        config PC_AD8232_LO_MINUS_GPIO
+            int "AD8232 LO- GPIO"
+            range 0 39
+            default 33
+    endmenu
+
+    menu "MPU6050 IMU Defaults"
+        config PC_MPU6050_I2C_PORT
+            int "I2C port number"
+            range 0 1
+            default 0
+
+        config PC_MPU6050_SDA_GPIO
+            int "MPU6050 SDA GPIO"
+            range 0 39
+            default 22
+
+        config PC_MPU6050_SCL_GPIO
+            int "MPU6050 SCL GPIO"
+            range 0 39
+            default 21
+
+        config PC_MPU6050_I2C_ADDR
+            hex "MPU6050 I2C 7-bit address"
+            range 0x68 0x69
+            default 0x68
+
+        config PC_MPU6050_I2C_CLK_HZ
+            int "MPU6050 I2C clock frequency (Hz)"
+            range 10000 400000
+            default 100000
+    endmenu
+
+endmenu
