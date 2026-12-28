@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
 import { DevelopmentBanner } from '@/components/common/DevelopmentBanner';
+import { OfflineBanner } from '@/components/common/OfflineBanner';
 import { BottomNav } from '@/components/navigation/BottomNav';
 import { Sidebar } from '@/components/navigation/Sidebar';
 import { TopHeader } from '@/components/navigation/TopHeader';
 import { NAVIGATION_BY_ROLE } from '@/constants/navigation';
 import { ROUTES } from '@/constants/routes';
 import { useSession } from '@/features/auth/hooks/useSession';
+import { useOnlineStatus } from '@/hooks/useOnlineStatus';
 
 /** Start collapsed on tablets (< 1024px) and expanded on desktops. */
 function getInitialSidebarCollapsed(): boolean {
@@ -24,6 +26,7 @@ function getInitialSidebarCollapsed(): boolean {
  */
 export function DashboardLayout() {
   const { session, signOut } = useSession();
+  const isOnline = useOnlineStatus();
   const navigate = useNavigate();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(getInitialSidebarCollapsed);
 
@@ -37,7 +40,7 @@ export function DashboardLayout() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col bg-background">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:shadow-overlay"
@@ -45,6 +48,7 @@ export function DashboardLayout() {
         Skip to main content
       </a>
       {session.isDevelopmentSession ? <DevelopmentBanner /> : null}
+      {!isOnline ? <OfflineBanner /> : null}
 
       <div className="flex flex-1">
         <Sidebar items={navigationItems} collapsed={sidebarCollapsed} />

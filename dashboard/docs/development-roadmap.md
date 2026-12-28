@@ -14,7 +14,7 @@ flowchart LR
     P7 --> P8["Phase 8<br/>Hardening + evaluation"]
 ```
 
-## Phase 1 — Project foundation ✅ (current)
+## Phase 1 — Project foundation ✅
 
 - Vite + React + strict TypeScript, `@/` alias
 - Tailwind CSS v4 with design tokens; Inter font
@@ -26,18 +26,26 @@ flowchart LR
 - Vitest + RTL setup, route smoke tests
 - Documentation, `.gitignore`, `.env.example`
 
-## Phase 2 — Shared UI kit and mock data layer
+## Phase 2 — Shared UI kit and mock data layer ✅ (current)
 
-- UI primitives: input, select, textarea, form field with errors, dialog/sheet, tabs, badge,
-  table → card list on mobile, skeleton
-- Shared state components: `LoadingState`, `EmptyState`, `ErrorState`, `OfflineBanner`,
-  `StaleDataNotice`, `UnavailableValue`
-- Date/time utilities with `Intl.DateTimeFormat` (time-zone aware, relative "x min ago")
-- `useOnlineStatus`, `useNow` (ticking clock for countdowns)
-- Synthetic data generators (patients, devices, heart rate, ECG metadata, BP, alerts)
-- Mock service layer with simulated latency and error injection; TanStack Query hooks
-- Chart wrappers (heart rate trend, BP history) using token colours
-- Route-level code splitting (lazy routes) once pages grow
+- Dev session restriction fix: ignore stored dev sessions and block dev sign-in when disabled
+- Layout refinements (including live `OfflineBanner` integration and polished login selector)
+- Core UI primitives (`Button`, `IconButton`, `Card`, `Input`, `Textarea`, `Select`, `Checkbox`,
+  `FormField`, `SearchInput`, `StatusBadge`, `Tabs`, `Dialog`, `Sheet`, `Skeleton`, `DataTable`,
+  `ResponsiveCardList`)
+- Feedback & data states (`NotificationBanner`, `AlertBanner`, `LoadingState`, `EmptyState`,
+  `ErrorState`, `OfflineBanner`, `StaleDataNotice`, `UnavailableValue`)
+- Healthcare presentation components (`VitalSignCard`, `DeviceStatusCard`, `BatteryIndicator`,
+  `ConnectionIndicator`, `SignalQualityIndicator`, `ElectrodeStatusIndicator`,
+  `MeasurementReminder`, `MonitoringStatus`, `NotificationItem`)
+- Date/time (`Asia/Colombo` timezone-aware), relative time, duration, and safe unit formatters;
+  `useOnlineStatus` and controllable `useNow`
+- Deterministic Sri Lankan synthetic dataset, 10 configurable demo scenarios, role-filtered
+  async mock services with latency/error controls, and TanStack Query hooks
+- Responsive Recharts trend charts (`HeartRateChart`, `BloodPressureChart`, `ActivityChart`)
+  preserving missing-data gaps (`connectNulls={false}`)
+- Development-only `/dev/ui` component showcase (tree-shaken out of production builds)
+- Expanded unit, component, accessibility, service permission, and regression tests
 
 ## Phase 3 — Patient dashboard and device warning system
 

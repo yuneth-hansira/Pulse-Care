@@ -1,6 +1,8 @@
+import { lazy, Suspense } from 'react';
 import type { RouteObject } from 'react-router';
 import { NotFoundPage } from '@/app/errors/NotFoundPage';
 import { RouteErrorPage } from '@/app/errors/RouteErrorPage';
+import { LoadingState } from '@/components/common/LoadingState';
 import { ROUTES } from '@/constants/routes';
 import { AdminOverviewPage } from '@/features/admin/pages/AdminOverviewPage';
 import { RequireRole } from '@/features/auth/components/RequireRole';
@@ -11,6 +13,30 @@ import { DoctorOverviewPage } from '@/features/doctor/pages/DoctorOverviewPage';
 import { PatientOverviewPage } from '@/features/patient/pages/PatientOverviewPage';
 import { AuthLayout } from '@/layouts/AuthLayout';
 import { DashboardLayout } from '@/layouts/DashboardLayout';
+
+// Lazy-loaded and gated by `import.meta.env.DEV` so Vite omits the showcase from production bundles.
+const DevUiShowcasePage = import.meta.env.DEV
+  ? lazy(() => import('@/features/dev/pages/UiShowcasePage'))
+  : null;
+
+const devRoutes: RouteObject[] = DevUiShowcasePage
+  ? [
+      {
+        path: ROUTES.devUi,
+        element: (
+          <Suspense
+            fallback={
+              <div className="flex min-h-dvh items-center justify-center p-6">
+                <LoadingState label="Loading component preview..." />
+              </div>
+            }
+          >
+            <DevUiShowcasePage />
+          </Suspense>
+        ),
+      },
+    ]
+  : [];
 
 /**
  * Application route table.
@@ -66,6 +92,7 @@ export const routes: RouteObject[] = [
         ),
         children: [{ index: true, element: <AdminOverviewPage /> }],
       },
+      ...devRoutes,
       { path: '*', element: <NotFoundPage /> },
     ],
   },

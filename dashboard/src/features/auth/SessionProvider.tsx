@@ -1,4 +1,5 @@
 import { type ReactNode, useCallback, useMemo, useState } from 'react';
+import { env } from '@/config/env';
 import {
   clearDevSession,
   createDevSession,
@@ -8,16 +9,31 @@ import {
 import type { Session, UserRole } from '@/types';
 import { SessionContext, type SessionContextValue } from './sessionContext';
 
-export function SessionProvider({ children }: { children: ReactNode }) {
-  // Lazy initial state: read storage once on first render.
-  const [session, setSession] = useState<Session | null>(() => readDevSession());
+interface SessionProviderProps {
+  children: ReactNode;
+  /** Defaults to `env.enableDevRoleSwitcher`; overrideable in tests. */
+  allowDevRoleSwitcher?: boolean;
+}
 
-  const signInAsRole = useCallback((role: UserRole) => {
-    const next = createDevSession(role);
-    writeDevSession(next);
-    setSession(next);
-    return next;
-  }, []);
+export function SessionProvider({
+  children,
+  allowDevRoleSwitcher = env.enableDevRoleSwitcher,
+}: SessionProviderProps) {
+  // Ignore any persisted development session when dev role switching is disabled.
+  const [session, setSession] = useState<Session | null>(() =>
+    readDevSession(allowDevRoleSwitcher),
+  );
+
+  const signInAsRole = useCallback(
+    (role: UserRole): Session | null => {
+      if (!allowDevRoleSwitcher) return null;
+      const next = createDevSession(role);
+      writeDevSession(next, allowDevRoleSwitcher);
+      setSession(next);
+      return next;
+    },
+    [allowDevRoleSwitcher],
+  );
 
   const signOut = useCallback(() => {
     clearDevSession();
@@ -25,8 +41,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<SessionContextValue>(
-    () => ({ session, signInAsRole, signOut }),
-    [session, signInAsRole, signOut],
+    () => ({
+      session,
+      devRoleSwitcherEnabled: allowDevRoleSwitcher,
+      signInAsRole,
+      signOut,
+    }),
+    [session, allowDevRoleSwitcher, signInAsRole, signOut],
   );
 
   return <SessionContext value={value}>{children}</SessionContext>;

@@ -3,8 +3,13 @@ import type { Session, UserRole } from '@/types';
 
 export interface SessionContextValue {
   session: Session | null;
-  /** Development only: start a synthetic session for the chosen role. */
-  signInAsRole: (role: UserRole) => Session;
+  /** Whether development-only role switching is enabled in this build. */
+  devRoleSwitcherEnabled: boolean;
+  /**
+   * Development only: start a synthetic session for the chosen role.
+   * Returns `null` when development role switching is disabled.
+   */
+  signInAsRole: (role: UserRole) => Session | null;
   signOut: () => void;
 }
 

@@ -35,15 +35,17 @@ pulse-care-dashboard/
 │   │   ├── router.tsx      Route table (plain data, reused by tests)
 │   │   └── errors/         404 and route error pages
 │   ├── assets/             Images/fonts imported from code (bundled by Vite)
-│   ├── components/         Shared, feature-agnostic components
-│   │   ├── ui/             Primitive building blocks (Button, Card, inputs...)
-│   │   ├── common/         Composite shared pieces (PageHeader, banners, states)
-│   │   ├── charts/         Recharts wrappers with consistent styling
+│   ├── components/         Shared reusable components
+│   │   ├── ui/             Primitive building blocks (Button, Card, inputs, Dialog, Sheet, Tabs, DataTable...)
+│   │   ├── common/         Composite shared pieces (PageHeader, banners, OfflineBanner, UnavailableValue, states)
+│   │   ├── healthcare/     Clinical/device presentation (VitalSignCard, DeviceStatusCard, ElectrodeStatusIndicator, MeasurementReminder...)
+│   │   ├── charts/         Responsive Recharts wrappers (HeartRateChart, BloodPressureChart, ActivityChart)
 │   │   └── navigation/     Sidebar, TopHeader, BottomNav
 │   ├── config/             Typed environment variables (env.ts)
 │   ├── constants/          Routes, role definitions, navigation items
 │   ├── features/           Feature modules
 │   │   ├── auth/           Session context, guards, login page
+│   │   ├── dev/            Development-only `/dev/ui` showcase (excluded from production bundles)
 │   │   ├── patient/        Patient dashboard (pages/, components/)
 │   │   ├── doctor/         Doctor dashboard
 │   │   ├── caregiver/      Caregiver dashboard
@@ -51,12 +53,13 @@ pulse-care-dashboard/
 │   │   ├── notifications/  Notification centre/history (shared by roles)
 │   │   ├── monitoring/     Heart rate, ECG, signal quality, device status widgets
 │   │   └── blood-pressure/ BP readings, schedules, recording form
-│   ├── hooks/              Shared custom hooks (e.g. useMediaQuery, useNow)
+│   ├── hooks/              Shared custom hooks (`useOnlineStatus`, `useNow`)
 │   ├── layouts/            AuthLayout, DashboardLayout
-│   ├── mocks/              Synthetic data and (later) mock service implementations
+│   ├── mocks/              Deterministic `Asia/Colombo` dataset (`dataset.ts`), users, and 10 demo scenarios (`scenarios.ts`)
 │   ├── services/
-│   │   ├── api/            HTTP client for FastAPI
-│   │   └── auth/           Session handling (development session in Phase 1)
+│   │   ├── api/            FastAPI HTTP client (`httpClient.ts`), mock runtime, role permission filters & async resource services
+│   │   ├── auth/           Development session handling (ignored when role switching is disabled)
+│   │   └── queries/        TanStack Query key factory and hooks (`usePulseCareQueries.ts`, `useMockConfig.ts`)
 │   ├── styles/             index.css (global) + theme.css (design tokens)
 │   ├── tests/              Test setup, render helpers, app-level smoke tests
 │   ├── types/              Domain models shared across features
@@ -87,6 +90,9 @@ features/caregiver/
 | `src/app/errors/`                                                                  | 404/error pages are part of the app shell, not of any feature.                                                                      |
 | `src/app/queryClient.ts`                                                           | Lets tests create isolated clients; keeps `providers.tsx` exporting only a component (needed for React Fast Refresh).               |
 | Tests co-located (`*.test.ts(x)`) + `src/tests/` for setup/helpers/app-level tests | Unit tests next to the code are easier to find and maintain; route smoke tests span many features so they live centrally.           |
+| `src/components/healthcare/`                                                       | Keeps healthcare-specific presentation widgets separate from generic `ui/` primitives while reusable across all dashboards.         |
+| `src/services/queries/`                                                            | Centralises TanStack Query keys and hooks alongside the services they wrap, keeping UI components decoupled from mock sources.      |
+| `src/features/dev/` (`/dev/ui`)                                                    | Lazy-loaded and gated by `import.meta.env.DEV` so Vite tree-shakes the internal component showcase completely out of `dist/`.       |
 | Planned `src/services/realtime/` (Phase 3)                                         | The device warning requirement needs an event-source interface that a mock emitter and later a WebSocket/SSE client both implement. |
 | No `tailwind.config.js`                                                            | Tailwind v4 is configured in CSS (`@theme` in `src/styles/theme.css`).                                                              |
 | `.gitkeep` in empty folders                                                        | Git does not track empty folders; these keep the agreed structure visible to the team.                                              |
@@ -103,35 +109,41 @@ features/caregiver/
 - `/` redirects to the signed-in user's dashboard or `/login`; unknown paths show a 404 page.
 - Path strings are defined once in `constants/routes.ts`.
 
-### 4.2 Authentication and route protection (Phase 1)
+### 4.2 Authentication and route protection (Phase 1–2)
 
 - **No real authentication.** A development-only role selector on `/login` creates a synthetic
   `Session` from `mocks/users.ts`.
 - The session is stored in `sessionStorage` (per tab) and **validated with Zod** when read,
   because storage can be edited by users.
+- When `devRoleSwitcherEnabled` is `false` (default in production builds unless
+  `VITE_ENABLE_DEV_ROLE_SWITCHER=true`), stored development sessions are ignored,
+  `signInAsRole()` returns `null`, and protected dashboard routes redirect to `/login`.
 - `RequireRole` redirects unauthenticated users to `/login` and users of other roles to their
   own dashboard.
-- The selector is always enabled in `npm run dev`, and disabled in production builds unless
-  `VITE_ENABLE_DEV_ROLE_SWITCHER=true`.
 
 > **Security note:** frontend guards only control navigation. Anyone can modify browser code
 > or storage. The FastAPI backend must authorise **every** request (role, patient–caregiver
 > and patient–doctor associations).
 
-### 4.3 Data access and FastAPI readiness
+### 4.3 Data access, mock scenarios, and FastAPI readiness
 
-Planned flow (Phase 2 onwards):
+Implemented in Phase 2:
 
-1. **Service functions** (e.g. `getBloodPressureReadings(patientId)`) define the data contract.
-2. When `env.useMockApi` is true, they return synthetic data from `src/mocks` (with simulated
-   latency/errors); otherwise they call `apiRequest()` from `services/api/httpClient.ts`.
-3. Responses from the real API are **validated with Zod** at the service boundary and mapped to
-   the domain types in `src/types`.
-4. Components consume data only through **TanStack Query hooks**, which provide loading, error,
-   stale and refetch behaviour.
-
-This keeps mock data out of UI components and makes switching to the backend a change in the
-service layer only.
+1. **Deterministic mock dataset** (`src/mocks/dataset.ts`) anchored to `Asia/Colombo`
+   (`2026-12-28T10:30:00+05:30`) with consistent patient/doctor/caregiver/device identifiers.
+2. **10 demonstration scenarios** (`src/mocks/scenarios.ts`): `connected_recording`,
+   `electrode_disconnected`, `poor_signal_quality`, `motion_interference`, `low_battery`,
+   `device_disconnected`, `internet_unavailable`, `missing_readings`, `overdue_bp`, and
+   `pending_sos`, plus configurable latency and simulated `503` server errors.
+3. **Permission-aware service layer** (`src/services/api/`): when `env.useMockApi` is true,
+   async services run through `executeMockRequest` and enforce simulated backend permissions
+   (`permissions.ts`): patients see only their own records, caregivers see only authorised
+   patients (no raw ECG strips), doctors see only assigned patients, and administrators are
+   blocked (`403`) from physiological readings and receive non-clinical directory summaries.
+   When `env.useMockApi` is false, the same service functions call `apiRequest()`.
+4. **TanStack Query hooks** (`src/services/queries/usePulseCareQueries.ts`) isolate caches by
+   role, user ID, and active scenario, providing loading, error, and refetch handling without
+   coupling dashboard pages to mock files.
 
 ### 4.4 Real-time device events (planned, Phase 3)
 

@@ -9,6 +9,8 @@ export const ROUTES = {
   doctor: '/doctor',
   caregiver: '/caregiver',
   admin: '/admin',
+  /** Development-only component & scenario showcase (excluded from production builds). */
+  devUi: '/dev/ui',
 } as const;
 
 export type AppRoutePath = (typeof ROUTES)[keyof typeof ROUTES];

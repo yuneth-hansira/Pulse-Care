@@ -20,19 +20,17 @@ smartphone gateway, a cloud backend and these dashboards. Blood pressure is meas
 external monitor and entered manually. The wearable's local alerts work independently of this
 web application.
 
-## Current status — Phase 1 (project foundation)
+## Current status — Phase 2 (shared UI design system & mock services)
 
 | Area                                                                         | Status                                                       |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Vite + React + TypeScript (strict) project                                   | ✅                                                           |
-| Tailwind CSS v4 with centralised design tokens                               | ✅                                                           |
-| ESLint (type-aware) + Prettier                                               | ✅                                                           |
-| React Router routes: `/login`, `/patient`, `/doctor`, `/caregiver`, `/admin` | ✅                                                           |
-| Development-only role selector and navigation guard                          | ✅                                                           |
-| Responsive dashboard shell (sidebar / collapsible rail / bottom navigation)  | ✅                                                           |
-| Initial TypeScript domain models                                             | ✅                                                           |
-| Vitest + React Testing Library with route smoke tests                        | ✅                                                           |
-| Dashboard features (charts, warnings, forms, mock services)                  | ⏳ Later phases — see [roadmap](docs/development-roadmap.md) |
+| Phase 1 project foundation, routing, strict TS, Tailwind v4, ESLint/Prettier | ✅                                                           |
+| Shared UI component library (inputs, dialogs, sheets, tabs, tables, states)  | ✅                                                           |
+| Healthcare presentation components (vitals, device status, BP reminders)     | ✅                                                           |
+| Responsive Recharts trend charts (heart rate, blood pressure, activity)      | ✅                                                           |
+| Deterministic `Asia/Colombo` mock dataset, 10 demo scenarios & query hooks   | ✅                                                           |
+| Development-only `/dev/ui` design system & scenario preview                  | ✅                                                           |
+| Full role-specific dashboards (Patient, Caregiver, Doctor, Admin)            | ⏳ Later phases — see [roadmap](docs/development-roadmap.md) |
 
 ## Technology stack
 
@@ -76,8 +74,10 @@ npm run dev
 ```
 
 Open <http://localhost:5173>. On the login page choose a role (Patient, Doctor, Caregiver or
-Administrator) to open that dashboard. Use **Sign out** in the header to switch roles. Each
-browser tab keeps its own development session, so you can open different roles side by side.
+Administrator) to open that dashboard, or open <http://localhost:5173/dev/ui> (development builds
+only) to review shared UI components, healthcare indicators, charts, and all 10 demonstration
+scenarios. Use **Sign out** in the header to switch roles. Each browser tab keeps its own
+development session, so you can open different roles side by side.
 
 ### Available scripts
 
@@ -109,14 +109,14 @@ Defined in [.env.example](.env.example). Only `VITE_`-prefixed variables reach t
 ```text
 src/
 ├── app/            Application shell: App, providers, route table, error pages
-├── components/     Shared, feature-agnostic UI (ui/, common/, charts/, navigation/)
+├── components/     Shared UI (ui/, common/, healthcare/, charts/, navigation/)
 ├── config/         Typed environment configuration
 ├── constants/      Routes, role definitions, navigation items
-├── features/       Feature modules (auth, patient, doctor, caregiver, admin, ...)
-├── hooks/          Shared custom hooks
+├── features/       Feature modules (auth, patient, doctor, caregiver, admin, dev/, ...)
+├── hooks/          Shared custom hooks (`useOnlineStatus`, `useNow`)
 ├── layouts/        Page layouts (AuthLayout, DashboardLayout)
-├── mocks/          Synthetic data (kept out of UI components)
-├── services/       API client, auth/session services
+├── mocks/          Deterministic synthetic datasets & 10 demo scenarios
+├── services/       API/mock services, auth/session handling, TanStack Query hooks
 ├── styles/         Global CSS and design tokens
 ├── tests/          Test setup, helpers and route smoke tests
 ├── types/          Domain models

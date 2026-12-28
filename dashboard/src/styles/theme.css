@@ -27,6 +27,7 @@
   /* Surfaces */
   --color-background: #f4f8fd; /* App background */
   --color-surface: #ffffff; /* Cards, panels, dialogs */
+  --color-surface-subtle: #f8fbff; /* Derived: table headers, inset panels */
   --color-border: #dfe8f3; /* Decorative dividers and card outlines */
   --color-input-border: #7a8ca3; /* Derived: form control outlines (>= 3:1 non-text contrast) */
 
@@ -35,6 +36,8 @@
   --color-fg-muted: #52647a; /* Secondary text */
 
   /* Status — red is reserved for urgent warnings and SOS */
+  --color-info: #2563eb;
+  --color-info-soft: #eaf2fe;
   --color-success: #15803d;
   --color-success-soft: #ecf8f0;
   --color-warning: #b45309;

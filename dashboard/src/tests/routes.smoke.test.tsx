@@ -1,6 +1,9 @@
-import { screen } from '@testing-library/react';
+import { renderHook, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import { ROUTES } from '@/constants/routes';
+import { SessionProvider } from '@/features/auth/SessionProvider';
+import { useSession } from '@/features/auth/hooks/useSession';
 import type { UserRole } from '@/types';
 import { renderRoute } from './renderRoute';
 
@@ -65,5 +68,27 @@ describe('route smoke tests', () => {
     renderRoute('/does-not-exist');
 
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+  });
+
+  it('blocks protected routes and ignores stored dev sessions when role switching is disabled', async () => {
+    const { router } = renderRoute(ROUTES.patient, {
+      allowDevRoleSwitcher: false,
+      seedStoredDevRole: 'patient',
+    });
+
+    expect(await screen.findByText('Authentication not yet enabled')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(ROUTES.login);
+    expect(screen.queryByRole('button', { name: /^Patient/ })).not.toBeInTheDocument();
+  });
+
+  it('prevents signInAsRole from establishing a session when dev role switching is disabled', () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <SessionProvider allowDevRoleSwitcher={false}>{children}</SessionProvider>
+    );
+
+    const { result } = renderHook(() => useSession(), { wrapper });
+    expect(result.current.session).toBeNull();
+    expect(result.current.signInAsRole('admin')).toBeNull();
+    expect(result.current.session).toBeNull();
   });
 });

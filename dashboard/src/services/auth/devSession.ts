@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { env } from '@/config/env';
 import { USER_ROLES } from '@/constants/roles';
 import { MOCK_USERS } from '@/mocks/users';
 import type { Session, UserRole } from '@/types';
@@ -8,8 +9,8 @@ import type { Session, UserRole } from '@/types';
  *
  * Stores the selected demo role in `sessionStorage` (per browser tab, cleared when the
  * tab closes) so different roles can be tested in different tabs. No credentials or
- * tokens are stored. This will be replaced by real authentication against the FastAPI
- * backend; frontend route protection is a UX convenience, not a security boundary.
+ * tokens are stored. When development role switching is disabled, stored development
+ * sessions are ignored and cannot be created.
  */
 const STORAGE_KEY = 'pulse-care.dev-session';
 
@@ -31,7 +32,9 @@ export function createDevSession(role: UserRole): Session {
   };
 }
 
-export function readDevSession(): Session | null {
+export function readDevSession(isEnabled: boolean = env.enableDevRoleSwitcher): Session | null {
+  if (!isEnabled) return null;
+
   try {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
     if (raw === null) return null;
@@ -43,7 +46,12 @@ export function readDevSession(): Session | null {
   }
 }
 
-export function writeDevSession(session: Session): void {
+export function writeDevSession(
+  session: Session,
+  isEnabled: boolean = env.enableDevRoleSwitcher,
+): void {
+  if (!isEnabled) return;
+
   try {
     window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
   } catch {

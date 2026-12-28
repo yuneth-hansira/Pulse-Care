@@ -52,3 +52,16 @@ export interface Caregiver {
   /** Caregivers may only access patients listed here (enforced by the backend). */
   authorizedPatientIds: EntityId[];
 }
+
+/**
+ * Minimal non-clinical patient summary visible to Administrators.
+ * Omits date of birth, discharge notes, and all physiological measurements.
+ */
+export interface AdminPatientSummary {
+  id: EntityId;
+  userId: EntityId;
+  fullName: string;
+  assignedDoctorIds: EntityId[];
+  authorizedCaregiverIds: EntityId[];
+  deviceId: EntityId | null;
+}

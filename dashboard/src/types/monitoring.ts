@@ -36,3 +36,18 @@ export interface EcgRecording {
   /** URL of the waveform data once uploaded; `null` while only stored on the device. */
   waveformUrl: string | null;
 }
+
+export type ActivityLevel = 'rest' | 'light' | 'moderate' | 'vigorous' | 'unknown';
+
+/**
+ * Movement / activity summary derived from the MPU6050 sensor over a time interval.
+ * `steps` is `null` when unavailable — never represented as zero.
+ */
+export interface ActivityReading {
+  id: EntityId;
+  patientId: EntityId;
+  deviceId: EntityId;
+  recordedAt: IsoDateTimeString;
+  steps: number | null;
+  activityLevel: ActivityLevel;
+}

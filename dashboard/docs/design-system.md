@@ -30,14 +30,16 @@ variables (`var(--color-primary)`) for charts and SVG.
 
 ### Derived tokens (added for interaction and accessibility)
 
-| Token                                                                   | Hex       | Reason                                                                               |
-| ----------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------ |
-| `--color-primary-hover`                                                 | `#1D4ED8` | Hover/pressed state for primary buttons                                              |
-| `--color-primary-soft`                                                  | `#EAF2FE` | Selected navigation, subtle highlight backgrounds                                    |
-| `--color-accent-strong`                                                 | `#0F766E` | Teal for normal-size text (the specified teal is below 4.5:1 on white)               |
-| `--color-input-border`                                                  | `#7A8CA3` | Form control borders need ≥ 3:1 contrast (WCAG 1.4.11); `#DFE8F3` is decorative only |
-| `--color-success-soft`, `--color-warning-soft`, `--color-critical-soft` | tints     | Backgrounds for status banners (text stays `fg` or the strong status colour)         |
-| `--color-critical-hover`                                                | `#B91C1C` | Hover state for SOS/critical buttons                                                 |
+| Token                                                                   | Hex                   | Reason                                                                               |
+| ----------------------------------------------------------------------- | --------------------- | ------------------------------------------------------------------------------------ |
+| `--color-primary-hover`                                                 | `#1D4ED8`             | Hover/pressed state for primary buttons                                              |
+| `--color-primary-soft`                                                  | `#EAF2FE`             | Selected navigation, subtle highlight backgrounds                                    |
+| `--color-accent-strong`                                                 | `#0F766E`             | Teal for normal-size text (the specified teal is below 4.5:1 on white)               |
+| `--color-input-border`                                                  | `#7A8CA3`             | Form control borders need ≥ 3:1 contrast (WCAG 1.4.11); `#DFE8F3` is decorative only |
+| `--color-surface-subtle`                                                | `#F8FBFF`             | Table header tint and inset summary panels                                           |
+| `--color-info`, `--color-info-soft`                                     | `#2563EB` / `#EAF2FE` | Informational badges and banners                                                     |
+| `--color-success-soft`, `--color-warning-soft`, `--color-critical-soft` | tints                 | Backgrounds for status banners (text stays `fg` or the strong status colour)         |
+| `--color-critical-hover`                                                | `#B91C1C`             | Hover state for SOS/critical buttons                                                 |
 
 ### Contrast reference (approximate, against white `#FFFFFF`)
 
@@ -89,8 +91,23 @@ Values should be re-verified with a contrast checker when tokens change.
 - Transitions limited to colour/width changes (~150–200 ms); disabled when the user prefers
   reduced motion.
 - Outline icons from Lucide, `size-5` in controls, always `aria-hidden` when next to text;
-  icon-only buttons need `aria-label`.
-- Buttons: `primary`, `secondary`, `ghost`, `critical` (SOS/urgent only).
+  icon-only buttons (`IconButton`) require `aria-label`.
+- Buttons: `primary`, `secondary`, `ghost`, `critical` (SOS/urgent only), with built-in loading
+  state (`aria-busy`).
+- **Core UI library** (`src/components/ui/`): `Button`, `IconButton`, `Card` (+ header/content/footer),
+  `Input`, `Textarea`, `Select`, `Checkbox`, `FormField`, `SearchInput`, `StatusBadge`, `Tabs`
+  (arrow/Home/End keyboard support), `Dialog` (Escape + focus trap + focus return), `Sheet`,
+  `Skeleton`, `DataTable`, `ResponsiveCardList`.
+- **Feedback & data states** (`src/components/common/`): `NotificationBanner`, `AlertBanner`
+  (persistent `role="alert"`), `LoadingState`, `EmptyState`, `ErrorState`, `OfflineBanner`,
+  `StaleDataNotice`, `UnavailableValue` (neutral `—`, never zero or green).
+- **Healthcare & charts** (`src/components/healthcare/`, `src/components/charts/`):
+  `VitalSignCard`, `DeviceStatusCard`, `BatteryIndicator`, `ConnectionIndicator`,
+  `SignalQualityIndicator`, `ElectrodeStatusIndicator`, `MeasurementReminder`,
+  `MonitoringStatus`, `NotificationItem`, `HeartRateChart`, `BloodPressureChart`, `ActivityChart`
+  (all charts set `connectNulls={false}` so missing readings stay visible as gaps).
+- **Interactive preview**: Run `npm run dev` and open `/dev/ui` to inspect every component and
+  toggle all 10 demonstration scenarios.
 
 ## 5. Responsive layout
 
