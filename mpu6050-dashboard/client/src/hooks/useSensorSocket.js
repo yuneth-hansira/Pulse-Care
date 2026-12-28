@@ -1,21 +1,22 @@
 /**
- * useSensorSocket.js
- * ──────────────────
- * Custom React hook that:
- *  1. Connects directly to the Mosquitto MQTT broker via WebSockets.
- *  2. Maintains a rolling data buffer for MPU6050 (configurable size).
- *  3. Maintains a fixed 1000-point rolling buffer for the ECG waveform.
- *  4. Throttles state updates to ≤10 Hz so Recharts/Chart.js stays smooth.
- *  5. Supports pause/resume — data keeps buffering when paused.
- *  6. Exposes a stable API to the rest of the app.
+- useSensorSocket.js
+- ──────────────────
+- Custom React hook that:
+-  1. Connects directly to the Mosquitto MQTT broker via WebSockets.
+-  2. Maintains a rolling data buffer for MPU6050 (configurable size).
+-  3. Maintains a fixed 1000-point rolling buffer for the ECG waveform.
+-  4. Throttles state updates to ≤10 Hz so Recharts/Chart.js stays smooth.
+-  5. Supports pause/resume — data keeps buffering when paused.
+-  6. Exposes a stable API to the rest of the app.
  */
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import mqtt from 'mqtt';
 
-const MQTT_URL = 'ws://10.30.7.32:9001';
+const MQTT_URL = `ws://${window.location.hostname}:9001`;
 const TOPIC_MPU = 'pulse/mpu6050';
 const TOPIC_ECG = 'pulse/ecg';
+const TOPIC_ECG_CLEAN = 'pulse/ecg_clean'; // <-- ADDED: NLMS-filtered ECG topic from Python worker
 const TOPIC_ECG_STATUS = 'pulse/ecg_status';
 const TOPIC_MAX = 'pulse/max30102';
 
@@ -28,6 +29,7 @@ export function useSensorSocket({ defaultWindowSize = 200 } = {}) {
   const bufferRef = useRef([]);
   // ECG Refs (pre-fill with zeros to prevent empty chart crashes)
   const ecgBufferRef = useRef(Array(ECG_WINDOW_SIZE).fill(0));
+  const ecgCleanBufferRef = useRef(Array(ECG_WINDOW_SIZE).fill(0)); // <-- ADDED: Rolling buffer for NLMS-cleaned ECG
 
   const pausedRef = useRef(false);
   const lastFlushRef = useRef(0);
@@ -51,6 +53,8 @@ export function useSensorSocket({ defaultWindowSize = 200 } = {}) {
 
   // ECG Data State
   const [ecgData, setEcgData] = useState(Array(ECG_WINDOW_SIZE).fill(0));
+  const [ecgCleanData, setEcgCleanData] = useState(Array(ECG_WINDOW_SIZE).fill(0)); // <-- ADDED: Cleaned ECG state for second graph
+  const [motionTier, setMotionTier] = useState('RESTING'); // <-- ADDED: Current NLMS motion tier ('RESTING' | 'ACTIVE' | 'SEVERE')
   const [ecgStatus, setEcgStatus] = useState({ bpm: '--', leadsOff: true, ts: 0 });
 
   useEffect(() => {
@@ -74,6 +78,7 @@ export function useSensorSocket({ defaultWindowSize = 200 } = {}) {
 
     // Flush ECG Data
     setEcgData([...ecgBufferRef.current]);
+    setEcgCleanData([...ecgCleanBufferRef.current]); // <-- ADDED: Flush cleaned ECG buffer to React state
 
     // Calculate throughput
     const cutoff = now - RATE_WINDOW_MS;
@@ -106,7 +111,7 @@ export function useSensorSocket({ defaultWindowSize = 200 } = {}) {
       setConnected(true);
 
       // Subscribe to all hardware topics
-      const topics = [TOPIC_MPU, TOPIC_ECG, TOPIC_ECG_STATUS, TOPIC_MAX];
+      const topics = [TOPIC_MPU, TOPIC_ECG, TOPIC_ECG_CLEAN, TOPIC_ECG_STATUS, TOPIC_MAX]; // <-- UPDATED: Added TOPIC_ECG_CLEAN
       client.subscribe(topics, error => {
         if (error) {
           console.error('[MQTT] Subscription failed:', error);
@@ -148,7 +153,8 @@ export function useSensorSocket({ defaultWindowSize = 200 } = {}) {
             ax: Number(parsed.ax), ay: Number(parsed.ay), az: Number(parsed.az),
             gx: Number(parsed.gx), gy: Number(parsed.gy), gz: Number(parsed.gz),
             temp: Number(parsed.temp),
-            ts: Number(parsed.ts), // <-- Now pulling the hardware time
+            ts: Date.now(), // <-- UPDATED: Use local epoch time so the 3s timeout banner clears
+            hwTs: Number(parsed.ts), // <-- ADDED: Keeps original ESP32 hardware uptime timestamp
           };
 
           if (!pausedRef.current) {
@@ -183,6 +189,24 @@ export function useSensorSocket({ defaultWindowSize = 200 } = {}) {
             }));
           }
           setSerialConnected(true);
+        }
+
+        // ==============================
+        // ADDED: ECG HANDLING (NLMS Cleaned Waveform Batch)
+        // ==============================
+        else if (topic === TOPIC_ECG_CLEAN) {
+          if (parsed.s && Array.isArray(parsed.s)) {
+            if (!pausedRef.current) {
+              ecgCleanBufferRef.current = ecgCleanBufferRef.current.concat(parsed.s);
+              if (ecgCleanBufferRef.current.length > ECG_WINDOW_SIZE) {
+                ecgCleanBufferRef.current = ecgCleanBufferRef.current.slice(-ECG_WINDOW_SIZE);
+              }
+            }
+          }
+
+          if (parsed.motionTier) {
+            setMotionTier(parsed.motionTier);
+          }
         }
 
         // ==============================
@@ -230,11 +254,14 @@ export function useSensorSocket({ defaultWindowSize = 200 } = {}) {
   const clearData = useCallback(() => {
     bufferRef.current = [];
     ecgBufferRef.current = Array(ECG_WINDOW_SIZE).fill(0);
+    ecgCleanBufferRef.current = Array(ECG_WINDOW_SIZE).fill(0); // <-- ADDED: Reset cleaned ECG buffer
     timestampsRef.current = [];
 
     setData([]);
     setLatest(null);
     setEcgData(Array(ECG_WINDOW_SIZE).fill(0));
+    setEcgCleanData(Array(ECG_WINDOW_SIZE).fill(0)); // <-- ADDED: Reset cleaned ECG state
+    setMotionTier('RESTING'); // <-- ADDED: Reset motion tier state
     setEcgStatus({ bpm: '--', leadsOff: true, ts: 0 });
     setMaxData({ online: false, finger: false, hr: null, spo2: null, ir: 0, ts: 0 });
     setSamplesPerSecond(0);
@@ -248,7 +275,7 @@ export function useSensorSocket({ defaultWindowSize = 200 } = {}) {
   }, []);
 
   return {
-    data, latest, ecgData, ecgStatus, maxData,
+    data, latest, ecgData, ecgCleanData, motionTier, ecgStatus, maxData, // <-- UPDATED: Export ecgCleanData and motionTier
     connected, serialConnected, mock, samplesPerSecond,
     paused, togglePause, clearData, windowSize, setWindowSize,
   };

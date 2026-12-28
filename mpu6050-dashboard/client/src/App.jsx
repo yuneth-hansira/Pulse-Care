@@ -1,15 +1,15 @@
 /**
- * App.jsx
- * ───────
- * Root application component.
+- App.jsx
+- ───────
+- Root application component.
  *
- * Layout (top → bottom):
- *   1. StatusBar   — header + connection status + stale-data warning
- *   2. Controls    — pause, clear, window size, CSV download
- *   3. StatCards   — 7 numeric value cards
- *   4. Medical Vitals — Real-time ECG waveform + SpO2/HR Card (New)
- *   5. Charts row  — Accelerometer | Gyroscope | Temperature charts
- *   6. Bottom row  — TiltIndicator + Tilt legend
+- Layout (top → bottom):
+-   1. StatusBar   — header + connection status + stale-data warning
+-   2. Controls    — pause, clear, window size, CSV download
+-   3. StatCards   — 7 numeric value cards
+-   4. Medical Vitals — Real-time Raw ECG + NLMS Filtered ECG + SpO2/HR Card // [UPDATED 2026-11-24]
+-   5. Charts row  — Accelerometer | Gyroscope | Temperature charts
+-   6. Bottom row  — TiltIndicator + Tilt legend
  */
 
 import { useSensorSocket } from './hooks/useSensorSocket';
@@ -43,6 +43,8 @@ export default function App() {
     data,
     latest,
     ecgData,
+    ecgCleanData,    // [UPDATED 2026-11-24] Added NLMS-filtered ECG waveform from pulse/ecg_clean
+    motionTier,      // [UPDATED 2026-11-24] Added NLMS motion tier ('RESTING' | 'ACTIVE' | 'SEVERE')
     ecgStatus,
     maxData,         // <-- Extracted SpO2 data from the updated hook
     connected,
@@ -82,10 +84,25 @@ export default function App() {
 
       {/* ── 4. Medical Vitals Row (ECG + SpO2) ───────────────────────── */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 mb-4">
-        {/* ECG Chart takes up 2/3 of the row on large screens */}
-        <div className="xl:col-span-2">
-          <ECGChart data={ecgData} status={ecgStatus} />
+        {/* [UPDATED 2026-11-24] Stacked Raw ECG (before NLMS) and Filtered ECG (after NLMS) in the 2/3 column for vertical peak comparison */}
+        <div className="xl:col-span-2 space-y-4">
+          {/* [UPDATED 2026-11-24] Graph 1: Raw ECG straight from ESP32 (pulse/ecg) */}
+          <ECGChart
+            title="Live ECG — Raw (Before NLMS)"
+            data={ecgData}
+            status={ecgStatus}
+            color="#ef4444"
+          />
+
+          {/* [UPDATED 2026-11-24] Graph 2: Adaptive NLMS-filtered ECG from Python worker (pulse/ecg_clean) */}
+          <ECGChart
+            title={`Live ECG — NLMS Filtered (${motionTier})`}
+            data={ecgCleanData}
+            status={ecgStatus}
+            color="#10b981"
+          />
         </div>
+
         {/* SpO2 Card takes up 1/3 of the row */}
         <div className="xl:col-span-1">
           <SpO2Card maxData={maxData} />
