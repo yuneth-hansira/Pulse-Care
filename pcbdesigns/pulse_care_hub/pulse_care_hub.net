@@ -1,0 +1,1481 @@
+(export 
+  (version "D")
+  (design
+    (source "pulse_care_hub.py")
+    (date "12/31/2026 11:00 AM")
+    (tool "SKiDL (3.1.0)")
+    (sheet
+      (number 1)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "pulse_care_hub.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value "")))))
+  (components
+    (comp
+      (ref "BZ1")
+      (value "PASSIVE_PIEZO")
+      (description "Buzzer, polarized")
+      (footprint "Buzzer_Beeper:Buzzer_12x9.5RM7.6")
+      (fields
+        (field
+          (name "Description") "Buzzer, polarized")
+        (field
+          (name "Footprint") "Buzzer_Beeper:Buzzer_12x9.5RM7.6")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "W9Nf7v8Wra")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:186"))
+      (libsource
+        (lib "Device")
+        (part "Buzzer"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "5af9f36a-68fa-5e4c-a5e8-69a6bf5c07c8"))
+    (comp
+      (ref "C1")
+      (value "10uF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "yE6gAB4fmd")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:204"))
+      (libsource
+        (lib "Device")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "6acd5f54-273c-58c0-bb78-cbe726efa7b7"))
+    (comp
+      (ref "C2")
+      (value "22uF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "eswuW3VfaA")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:205"))
+      (libsource
+        (lib "Device")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "f8f0d377-9051-54ad-84b0-07b7cd00a4dc"))
+    (comp
+      (ref "C3")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SrTx3XuKcq")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:206"))
+      (libsource
+        (lib "Device")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "0dbc6b9f-5b33-5ac1-a85a-cb2daf996bdd"))
+    (comp
+      (ref "C4")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XL8bBxj723")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:207"))
+      (libsource
+        (lib "Device")
+        (part "C"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "807a5936-c8b7-5fdf-afc8-b06d6dd2ef30"))
+    (comp
+      (ref "C_BULK")
+      (value "1000uF_10V")
+      (description "Polarized capacitor")
+      (footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+      (fields
+        (field
+          (name "Description") "Polarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "oEScV0HsvV")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:200"))
+      (libsource
+        (lib "Device")
+        (part "C_Polarized"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "521a3046-d4d3-507f-9f56-7a4efcc5aa2b"))
+    (comp
+      (ref "D1")
+      (value "1N4148")
+      (description "Diode")
+      (footprint "Diode_SMD:D_SOD-123")
+      (fields
+        (field
+          (name "Description") "Diode")
+        (field
+          (name "Footprint") "Diode_SMD:D_SOD-123")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "Zbs_8AlmZV")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:196"))
+      (libsource
+        (lib "Device")
+        (part "D"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "e9204c6e-cf67-55ec-80ed-23e5b317bf48"))
+    (comp
+      (ref "F1")
+      (value "4A")
+      (description "Fuse")
+      (footprint "Fuse:Fuse_1812_4532Metric")
+      (fields
+        (field
+          (name "Description") "Fuse")
+        (field
+          (name "Footprint") "Fuse:Fuse_1812_4532Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "YN2HX5djHx")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:108"))
+      (libsource
+        (lib "Device")
+        (part "Fuse"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "298f3b43-5531-5ec8-b6be-bc267199a41a"))
+    (comp
+      (ref "J_4G_LTE")
+      (value "SIM7600E_A7670E")
+      (description "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "wN1rLSYgs2")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:178"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x08"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "65aa7c62-3401-5720-8b64-9eb539a68a90"))
+    (comp
+      (ref "J_AD8232")
+      (value "AD8232_5P_SHIELDED")
+      (description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "aUIu6JWkJH")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:145"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x05"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "ede4cc64-8f93-5647-a5ca-9be7e69f0e8a"))
+    (comp
+      (ref "J_BAT")
+      (value "XT30_M_7.4V_2S")
+      (description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "zctpSAg_sA")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:98"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x02"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "9a61e0ab-5332-5ae9-b2a6-0d547f431b7f"))
+    (comp
+      (ref "J_BP_MOD")
+      (value "BP_5V_UART_4P")
+      (description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "WTj9_zvqr7")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:156"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x04"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "6db6dc80-90c1-5aba-949e-d0bba0587364"))
+    (comp
+      (ref "J_CHG_MOD")
+      (value "2S_8.4V_CHG_MODULE")
+      (description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "WPggQGvunl")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:127"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x04"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "6e85a845-544c-5899-a3d0-1aed5a6ae9ae"))
+    (comp
+      (ref "J_CHG_USB")
+      (value "USBC_5V_CHG_ONLY")
+      (description "USB 2.0-only 16P Type-C Receptacle connector")
+      (footprint "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
+      (fields
+        (field
+          (name "Description") "USB 2.0-only 16P Type-C Receptacle connector")
+        (field
+          (name "Footprint") "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
+        (field
+          (name "Datasheet") "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
+        (field
+          (name "SKiDL Tag") "kBqdAkdmXB")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:124"))
+      (libsource
+        (lib "Connector")
+        (part "USB_C_Receptacle_USB2.0_16P"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "53365743-5f2a-533a-85e4-d84d46ec4285"))
+    (comp
+      (ref "J_ESP1_L")
+      (value "Conn_01x15")
+      (description "Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "cck5gp4k31")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:80"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x15"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "63283fde-f961-5824-9bf1-d8ddac528db9"))
+    (comp
+      (ref "J_ESP1_R")
+      (value "Conn_01x15")
+      (description "Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x15_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "gO1NKVz6xg")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:82"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x15"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "3ee46f8c-8748-5d4d-9520-37acf7bb93c7"))
+    (comp
+      (ref "J_ESP2_L")
+      (value "Conn_01x22")
+      (description "Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "HA1BM7E47g")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:88"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x22"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "a7866b2e-4c52-57cc-9ed7-c1dfde3f8da5"))
+    (comp
+      (ref "J_ESP2_R")
+      (value "Conn_01x22")
+      (description "Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "HeRBfWg3lV")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:90"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x22"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "92c62bd6-fcb6-5b95-b5ce-33e4dd4a4bde"))
+    (comp
+      (ref "J_INMP441")
+      (value "INMP441_5P")
+      (description "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x05, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "37BmtCzu_D")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:151"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x05"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "a2b77146-265a-5775-b073-c2d242eddea7"))
+    (comp
+      (ref "J_MAX_USB")
+      (value "USB_A_MAX30102_3V3")
+      (description "USB Type A connector")
+      (footprint "Connector_USB:USB_A_Molex_67643_Horizontal")
+      (fields
+        (field
+          (name "Description") "USB Type A connector")
+        (field
+          (name "Footprint") "Connector_USB:USB_A_Molex_67643_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TmF_HVBrUK")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:140"))
+      (libsource
+        (lib "Connector")
+        (part "USB_A"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "fcf0df3a-d865-5b5c-aa8f-a36fd7e6900f"))
+    (comp
+      (ref "J_MICROSD")
+      (value "MICROSD_SPI_6P")
+      (description "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x06_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "782VX8sV9X")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:172"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x06"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "ae5df9c0-6a35-5a1c-896b-46e44c25c5af"))
+    (comp
+      (ref "J_MPU_USB")
+      (value "USB_A_MPU6050_3V3")
+      (description "USB Type A connector")
+      (footprint "Connector_USB:USB_A_Molex_67643_Horizontal")
+      (fields
+        (field
+          (name "Description") "USB Type A connector")
+        (field
+          (name "Footprint") "Connector_USB:USB_A_Molex_67643_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "oL2bWraZvi")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:137"))
+      (libsource
+        (lib "Connector")
+        (part "USB_A"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "95cd5775-ff92-5fde-bada-d9933f300208"))
+    (comp
+      (ref "J_SOS")
+      (value "SOS_BTN_2P")
+      (description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "2KWz4usdTB")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:166"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x02"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "18577431-6048-5f6a-ac98-d20a27fa1bfb"))
+    (comp
+      (ref "J_SPK")
+      (value "SPK_2P")
+      (description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "8YgdQaQ3rz")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:161"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x02"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "097432f8-8eee-5b70-9acb-103fd2b37eb2"))
+    (comp
+      (ref "J_SW")
+      (value "POWER_SW_3A")
+      (description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "tRzuPTublu")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:103"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x02"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "f7799554-6e64-59e2-b9ae-d89fafb14b6d"))
+    (comp
+      (ref "Q1")
+      (value "S8050_or_2N2222")
+      (description "NPN bipolar junction transistor")
+      (footprint "Package_TO_SOT_THT:TO-92_Inline")
+      (fields
+        (field
+          (name "Description") "NPN bipolar junction transistor")
+        (field
+          (name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "ZLke_pU9CY")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:189"))
+      (libsource
+        (lib "Device")
+        (part "Q_NPN"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "b1c2c565-6067-512f-a4be-1c49ce950404"))
+    (comp
+      (ref "R1")
+      (value "4.7k_DNP")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "VneuvusQNn")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:210"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "aafaeb14-32ca-5478-8c3b-0fc5e84cbedc"))
+    (comp
+      (ref "R2")
+      (value "4.7k_DNP")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "rfbqOjwtdg")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:211"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "64c83973-c66f-50a0-a1e7-f8c72b25a461"))
+    (comp
+      (ref "R3")
+      (value "1k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "26SJJOkw0w")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:194"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "8591bb14-60f2-52c8-9339-d849359be091"))
+    (comp
+      (ref "R4")
+      (value "5.1k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "2LCBUwULiW")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:214"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "17a408d0-b5a0-517c-8cac-d281f3caf83b"))
+    (comp
+      (ref "R5")
+      (value "5.1k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0805_2012Metric")
+      (fields
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "PdCAi3I5TV")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:215"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "25203948-5cca-5f14-b75d-341e65da96ab"))
+    (comp
+      (ref "U_BUCK")
+      (value "BUCK_5V_3A")
+      (description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description") "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "l49p2twafT")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:112"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x04"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "a098f46f-633a-5866-9550-8ef85b10a76b"))
+    (comp
+      (ref "U_LDO")
+      (value "AMS1117-3.3")
+      (description "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223")
+      (footprint "Package_TO_SOT_SMD:SOT-223-3_TabPin2")
+      (fields
+        (field
+          (name "Description") "1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-223-3_TabPin2")
+        (field
+          (name "Datasheet") "http://www.advanced-monolithic.com/pdf/ds1117.pdf")
+        (field
+          (name "SKiDL Tag") "j6DUvNM_jw")
+        (field
+          (name "SKiDL Line") "pulse_care_hub.py:117"))
+      (libsource
+        (lib "Regulator_Linear")
+        (part "AMS1117-3.3"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "1cf4ac99-6b66-50d2-8e7d-6cf597285890")))
+  (nets
+    (net
+      (code 1)
+      (name "+3V3_CLEAN")
+      (class "Default")
+      (node
+        (ref "C2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_AD8232")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_INMP441")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MAX_USB")
+        (pin "1")
+        (pintype "POWER-IN"))
+      (node
+        (ref "J_MPU_USB")
+        (pin "1")
+        (pintype "POWER-IN"))
+      (node
+        (ref "R1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U_LDO")
+        (pin "2")
+        (pintype "POWER-OUT")))
+    (net
+      (code 2)
+      (name "+5V")
+      (class "Default")
+      (node
+        (ref "BZ1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C4")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C_BULK")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "D1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_4G_LTE")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_BP_MOD")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP1_L")
+        (pin "15")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_L")
+        (pin "21")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MICROSD")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U_BUCK")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U_LDO")
+        (pin "3")
+        (pintype "POWER-IN")))
+    (net
+      (code 3)
+      (name "BP_RX_TO_ESP1")
+      (class "Default")
+      (node
+        (ref "J_BP_MOD")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP1_R")
+        (pin "10")
+        (pintype "PASSIVE")))
+    (net
+      (code 4)
+      (name "BP_TX_FROM_ESP1")
+      (class "Default")
+      (node
+        (ref "J_BP_MOD")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP1_R")
+        (pin "9")
+        (pintype "PASSIVE")))
+    (net
+      (code 5)
+      (name "BUZZER_BASE")
+      (class "Default")
+      (node
+        (ref "Q1")
+        (pin "2")
+        (pintype "INPUT"))
+      (node
+        (ref "R3")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 6)
+      (name "BUZZER_CTRL")
+      (class "Default")
+      (node
+        (ref "J_ESP1_L")
+        (pin "10")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R3")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 7)
+      (name "BUZZER_NEG")
+      (class "Default")
+      (node
+        (ref "BZ1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "D1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q1")
+        (pin "3")
+        (pintype "PASSIVE")))
+    (net
+      (code 8)
+      (name "CHG_USB_5V")
+      (class "Default")
+      (node
+        (ref "J_CHG_MOD")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "A4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "A9")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "B4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "B9")
+        (pintype "PASSIVE")))
+    (net
+      (code 9)
+      (name "ECG_LO_N")
+      (class "Default")
+      (node
+        (ref "J_AD8232")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP1_L")
+        (pin "7")
+        (pintype "PASSIVE")))
+    (net
+      (code 10)
+      (name "ECG_LO_P")
+      (class "Default")
+      (node
+        (ref "J_AD8232")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP1_L")
+        (pin "6")
+        (pintype "PASSIVE")))
+    (net
+      (code 11)
+      (name "ECG_OUT")
+      (class "Default")
+      (node
+        (ref "J_AD8232")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP1_L")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 12)
+      (name "GND")
+      (class "Default")
+      (node
+        (ref "C1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C3")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C_BULK")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_4G_LTE")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_AD8232")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_BAT")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_BP_MOD")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_MOD")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_MOD")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "A1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "A12")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "B1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "B12")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_USB")
+        (pin "SH")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP1_L")
+        (pin "14")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP1_R")
+        (pin "14")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_L")
+        (pin "22")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_R")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_R")
+        (pin "21")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_R")
+        (pin "22")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_INMP441")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MAX_USB")
+        (pin "4")
+        (pintype "POWER-IN"))
+      (node
+        (ref "J_MAX_USB")
+        (pin "SH")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MICROSD")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MPU_USB")
+        (pin "4")
+        (pintype "POWER-IN"))
+      (node
+        (ref "J_MPU_USB")
+        (pin "SH")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_SOS")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "Q1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R5")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U_BUCK")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U_BUCK")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U_LDO")
+        (pin "1")
+        (pintype "POWER-IN")))
+    (net
+      (code 13)
+      (name "I2C_SCL")
+      (class "Default")
+      (node
+        (ref "J_ESP1_R")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MAX_USB")
+        (pin "3")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "J_MPU_USB")
+        (pin "3")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "R2")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 14)
+      (name "I2C_SDA")
+      (class "Default")
+      (node
+        (ref "J_ESP1_R")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MAX_USB")
+        (pin "2")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "J_MPU_USB")
+        (pin "2")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "R1")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 15)
+      (name "I2S_SCK")
+      (class "Default")
+      (node
+        (ref "J_ESP2_L")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_INMP441")
+        (pin "3")
+        (pintype "PASSIVE")))
+    (net
+      (code 16)
+      (name "I2S_SD")
+      (class "Default")
+      (node
+        (ref "J_ESP2_L")
+        (pin "6")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_INMP441")
+        (pin "5")
+        (pintype "PASSIVE")))
+    (net
+      (code 17)
+      (name "I2S_WS")
+      (class "Default")
+      (node
+        (ref "J_ESP2_L")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_INMP441")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 18)
+      (name "LTE_PWRKEY")
+      (class "Default")
+      (node
+        (ref "J_4G_LTE")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_L")
+        (pin "7")
+        (pintype "PASSIVE")))
+    (net
+      (code 19)
+      (name "LTE_RX_TO_S3")
+      (class "Default")
+      (node
+        (ref "J_4G_LTE")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_L")
+        (pin "9")
+        (pintype "PASSIVE")))
+    (net
+      (code 20)
+      (name "LTE_TX_FROM_S3")
+      (class "Default")
+      (node
+        (ref "J_4G_LTE")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_L")
+        (pin "8")
+        (pintype "PASSIVE")))
+    (net
+      (code 21)
+      (name "SD_CS")
+      (class "Default")
+      (node
+        (ref "J_ESP2_L")
+        (pin "16")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MICROSD")
+        (pin "6")
+        (pintype "PASSIVE")))
+    (net
+      (code 22)
+      (name "SD_MISO")
+      (class "Default")
+      (node
+        (ref "J_ESP2_L")
+        (pin "19")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MICROSD")
+        (pin "3")
+        (pintype "PASSIVE")))
+    (net
+      (code 23)
+      (name "SD_MOSI")
+      (class "Default")
+      (node
+        (ref "J_ESP2_L")
+        (pin "17")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MICROSD")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 24)
+      (name "SD_SCK")
+      (class "Default")
+      (node
+        (ref "J_ESP2_L")
+        (pin "18")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MICROSD")
+        (pin "5")
+        (pintype "PASSIVE")))
+    (net
+      (code 25)
+      (name "SOS_BTN")
+      (class "Default")
+      (node
+        (ref "J_ESP1_L")
+        (pin "11")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_SOS")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 26)
+      (name "SPK_N")
+      (class "Default")
+      (node
+        (ref "J_4G_LTE")
+        (pin "7")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_SPK")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 27)
+      (name "SPK_P")
+      (class "Default")
+      (node
+        (ref "J_4G_LTE")
+        (pin "6")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_SPK")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 28)
+      (name "UART_ESP1_TO_S3")
+      (class "Default")
+      (node
+        (ref "J_ESP1_L")
+        (pin "9")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_L")
+        (pin "11")
+        (pintype "PASSIVE")))
+    (net
+      (code 29)
+      (name "UART_S3_TO_ESP1")
+      (class "Default")
+      (node
+        (ref "J_ESP1_L")
+        (pin "8")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_ESP2_L")
+        (pin "10")
+        (pintype "PASSIVE")))
+    (net
+      (code 30)
+      (name "USB_CC1")
+      (class "Default")
+      (node
+        (ref "J_CHG_USB")
+        (pin "A5")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "R4")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 31)
+      (name "USB_CC2")
+      (class "Default")
+      (node
+        (ref "J_CHG_USB")
+        (pin "B5")
+        (pintype "BIDIRECTIONAL"))
+      (node
+        (ref "R5")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 32)
+      (name "VBAT_7V4_FUSED")
+      (class "Default")
+      (node
+        (ref "F1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U_BUCK")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 33)
+      (name "VBAT_7V4_RAW")
+      (class "Default")
+      (node
+        (ref "J_BAT")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_CHG_MOD")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_SW")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 34)
+      (name "VBAT_7V4_SW")
+      (class "Default")
+      (node
+        (ref "F1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_SW")
+        (pin "2")
+        (pintype "PASSIVE")))))
